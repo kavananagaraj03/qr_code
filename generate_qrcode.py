@@ -1,8 +1,10 @@
-from geopy.geocoders import Nominatim
 import qrcode
+from geopy.geocoders import Nominatim
+import time # Import time for potential delays
 
 def get_gps_location(address):
-    geolocator = Nominatim(user_agent="myGeocoder")
+    # Using a more specific user_agent to avoid 403 errors
+    geolocator = Nominatim(user_agent="myDynamicQRCodeApp" + str(time.time()))
     location = geolocator.geocode(address)
 
     if location:
@@ -13,7 +15,7 @@ def get_gps_location(address):
         return None, None
 
 def generate_qr_code(data, filename):
-    qr = qrcode.make(version=1, box_size=10, border=5)
+    qr = qrcode.QRCode(version=1, box_size=10, border=5)
     qr.add_data(data)
     qr.make(fit=True)
     img = qr.make_image(fill_color="black", back_color="white")
